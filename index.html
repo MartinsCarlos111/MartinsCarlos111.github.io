@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlos Martins · Software Engineer</title>
+<meta name="description" content="Software Engineer em São Paulo. Sistemas para instituições financeiras (Pix, SPB, core bancário, conformidade com o Banco Central) e IA aplicada.">
+<meta property="og:title" content="Carlos Martins · Software Engineer">
+<meta property="og:description" content="Sistemas para instituições financeiras e IA aplicada: Pix, Pix Automático, SPB, core bancário, antifraude e conformidade regulatória.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232e8cc8'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ECM%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #f6f8fa; --surface: #ffffff; --ink: #1f2328; --muted: #59636e; --line: #d8dee4;
+  --accent: #2e8cc8; --accent-ink: #ffffff; --accent-soft: #e6f2fa; --chip: #eef1f4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117; --surface: #161b22; --ink: #e6edf3; --muted: #9aa5b1; --line: #30363d;
+    --accent: #58a6e0; --accent-ink: #0d1117; --accent-soft: #13283a; --chip: #21262d;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1117; --surface: #161b22; --ink: #e6edf3; --muted: #9aa5b1; --line: #30363d;
+  --accent: #58a6e0; --accent-ink: #0d1117; --accent-soft: #13283a; --chip: #21262d;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+header.nav { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
+header.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; }
+.brand { font-weight: 700; color: var(--ink); text-decoration: none; }
+.nav-links { display: flex; gap: 18px; font-size: 14px; }
+.nav-links a { color: var(--muted); text-decoration: none; }
+.nav-links a:hover { color: var(--ink); }
+@media (max-width: 720px) { .nav-links { display: none; } }
+
+.hero { padding: 72px 16px 48px; }
+.eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .4px; text-transform: uppercase; margin: 0 0 8px; }
+.hero h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: 0 0 16px; }
+.lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 760px; margin: 0 0 28px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; padding: 0; list-style: none; }
+.chips li { background: var(--chip); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--muted); }
+
+section { padding: 48px 0; border-top: 1px solid var(--line); }
+h2 { font-size: 26px; margin: 0 0 8px; }
+.section-sub { color: var(--muted); margin: 0 0 28px; max-width: 720px; }
+
+.about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; }
+.about p { margin: 0 0 12px; }
+.facts { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 0; align-self: start; }
+.facts div { display: grid; grid-template-columns: 110px 1fr; gap: 8px; padding: 6px 0; }
+.facts dt { color: var(--muted); font-size: 14px; }
+.facts dd { margin: 0; font-size: 15px; }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; }
+.card .tag { align-self: flex-start; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 8px; margin-bottom: 10px; }
+.card h3 { margin: 0 0 8px; font-size: 19px; }
+.card p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+.card ul { margin: 0 0 14px; padding-left: 18px; font-size: 15px; }
+.card li { margin-bottom: 4px; }
+.card ul.stack { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.stack li { font-size: 12px; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; background: var(--chip); border-radius: 6px; padding: 2px 8px; color: var(--ink); margin: 0; }
+
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+.timeline li:last-child { border-bottom: 0; }
+.when { color: var(--muted); font-size: 14px; }
+.timeline h3 { margin: 0; font-size: 17px; }
+.timeline p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+@media (max-width: 600px) { .timeline li { grid-template-columns: 1fr; gap: 2px; } }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 16px; }
+.skills div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.skills h3 { margin: 0 0 8px; font-size: 15px; }
+.skills p { margin: 0; color: var(--muted); font-size: 14px; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.plain li:last-child { border-bottom: 0; }
+.plain b { display: block; }
+.plain span { color: var(--muted); font-size: 14px; }
+
+.contact { text-align: center; }
+.contact .section-sub { margin-left: auto; margin-right: auto; }
+.contact .actions { justify-content: center; }
+footer { padding: 28px 0 40px; color: var(--muted); font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Carlos Martins</a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#sobre">Sobre</a>
+      <a href="#casos">Casos</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#formacao">Formação</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <p class="eyebrow">Software Engineer · São Paulo, SP</p>
+    <h1>Carlos Eduardo Gomes Martins</h1>
+    <p class="lead">Construo sistemas para instituições financeiras, como Pix, SPB, core bancário e conformidade com o Banco Central, e uso IA onde ela resolve problema real: antifraude, análise de crédito e garantia regulatória.</p>
+    <div class="actions">
+      <a class="btn primary" href="curriculo-carlos-martins.pdf" download>Baixar currículo (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/carlos-eduardo-gomes-martins-b7044b213/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/MartinsCarlos111" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <ul class="chips" aria-label="Áreas">
+      <li>Pix · SPI · DICT</li><li>Pix Automático</li><li>SPB · STR · PAG · SEL · SLB</li><li>SLC / Núclea</li>
+      <li>CCS · e-Financeira</li><li>RSFN</li><li>Antifraude</li><li>Agentes de IA · LangGraph</li>
+      <li>OCI · AWS · Kubernetes</li>
+    </ul>
+  </div>
+
+  <section id="sobre">
+    <div class="wrap about">
+      <div>
+        <h2>Sobre</h2>
+        <p>Desde 2024 sou AI Software Developer na WEEW Artificial Intelligence, em projetos para bancos, fintechs e uma instituição de pagamento (PSTI) autorizada pelo Banco Central.</p>
+        <p>Trabalho de ponta a ponta: modelagem e APIs, telas de operação, esteira de deploy e produção na nuvem. Grande parte do que faço segue regras do Banco Central, como mensagens do SPI e do SPB, guarda de logs da RSFN, CCS e normas de segurança do Pix. Por isso, auditoria, criptografia e rastreabilidade fazem parte do projeto desde o começo.</p>
+        <p>Nos projetos de IA, uso RAG e agentes (LangGraph, CrewAI, MCP) para tarefas com regra clara e alto custo de erro: verificar conformidade, apoiar análise de crédito e atender clientes com trilha de auditoria.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Atuação</dt><dd>Backend, IA aplicada e DevOps</dd></div>
+        <div><dt>Domínio</dt><dd>Pagamentos, core bancário e regulatório</dd></div>
+        <div><dt>Linguagens</dt><dd>TypeScript/Node.js, Python, Java, PHP</dd></div>
+        <div><dt>Nuvem</dt><dd>OCI, AWS, Google Cloud</dd></div>
+        <div><dt>Formação</dt><dd>ADS (FIAP) · pós em Arquitetura de Software (FIAP, em curso)</dd></div>
+        <div><dt>Local</dt><dd>São Paulo, SP</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="casos">
+    <div class="wrap">
+      <h2>Estudos de caso</h2>
+      <p class="section-sub">Sistemas em que trabalhei. O código é de clientes e não é público; aqui está o problema, o que eu fiz e com quais ferramentas.</p>
+      <div class="cards">
+
+        <article class="card">
+          <span class="tag">Core bancário</span>
+          <h3>Conta corrente</h3>
+          <p>Modernização de um sistema legado de conta corrente em PHP, com Pix, TED, boletos, tarifas e extrato.</p>
+          <ul>
+            <li>API de contas PF e PJ: abertura com número da conta, documentos, operadores, vínculo de PJ a PF e log de acesso.</li>
+            <li>Motor de transações Pix.</li>
+            <li>Versão de referência do legado com testes de ponta a ponta.</li>
+            <li>Autenticação JWT com dois níveis de acesso no novo core em Java.</li>
+          </ul>
+          <ul class="stack"><li>Fastify</li><li>Prisma</li><li>PostgreSQL</li><li>MongoDB</li><li>Spring Boot</li><li>Playwright</li></ul>
+        </article>
+
+        <article class="card">
+          <span class="tag">Pagamentos</span>
+          <h3>Pix Automático</h3>
+          <p>Plataforma (API e painel) para recebedores e pagadores operarem cobranças recorrentes no Pix Automático. Autor de toda a plataforma.</p>
+          <ul>
+            <li>As quatro jornadas de autorização.</li>
+            <li>Resposta e cancelamento de recorrências (pain.012 e pain.011).</li>
+            <li>Recorrências ativas e canceladas, pagamentos, recebimentos, relatórios e logs.</li>
+          </ul>
+          <ul class="stack"><li>Fastify</li><li>Prisma</li><li>Zod</li><li>JWT</li><li>Next.js</li></ul>
+        </article>
+
+        <article class="card">
+          <span class="tag">Pagamentos</span>
+          <h3>Cabine SPI e SPB</h3>
+          <p>Backoffice de operação Pix e SPB de uma instituição de pagamento.</p>
+          <ul>
+            <li>Transações SPI, DICT (reivindicações e devoluções) e conta PI.</li>
+            <li>Extrato, saldos diário e mensal.</li>
+            <li>Tratamento de mensagens STR, PAG, SEL e SLB.</li>
+            <li>Exportação de transações por fila e PDF.</li>
+          </ul>
+          <ul class="stack"><li>Laravel</li><li>Vue.js</li><li>MySQL</li><li>Redis</li><li>MongoDB</li></ul>
+        </article>
+
+        <article class="card">
+          <span class="tag">Segurança</span>
+          <h3>Antifraude Pix</h3>
+          <p>Motor antifraude multiagente e backoffice de análise.</p>
+          <ul>
+            <li>Segundo maior contribuidor do motor.</li>
+            <li>Autor principal do backoffice.</li>
+            <li>Cliente DICT, credenciais cifradas em AES-256-GCM e trilha de auditoria com HMAC encadeado.</li>
+          </ul>
+          <ul class="stack"><li>Python</li><li>FastAPI</li><li>Kafka</li><li>Redis</li><li>Neo4j</li><li>XGBoost</li><li>Next.js</li></ul>
+        </article>
+
+        <article class="card">
+          <span class="tag">IA regulatória</span>
+          <h3>WeREG e IA-REG</h3>
+          <p>Agentes de IA que verificam continuamente se a operação de uma PSTI ou de um banco segue as políticas internas e as normas do Banco Central.</p>
+          <ul>
+            <li>Avaliação contínua de controles, como a trilha do SPI exigida pela Res. BCB 498 (antifraude antes do envio do pacs.008).</li>
+            <li>Análise de logs de sistemas críticos com IA.</li>
+            <li>Desenvolvimento e infraestrutura em Kubernetes na OCI.</li>
+          </ul>
+          <ul class="stack"><li>TypeScript</li><li>Python</li><li>LangGraph</li><li>Neo4j</li><li>Qdrant</li><li>OCI (OKE)</li></ul>
+        </article>
+
+        <article class="card">
+          <span class="tag">Infra regulada</span>
+          <h3>Produção para o Bacen</h3>
+          <p>Infraestrutura e deploy de sistemas que conversam com o Banco Central e a Núclea.</p>
+          <ul>
+            <li>Domicílio Bancário (SLC/Núclea): produção na OCI do robô que processa as mensagens ASLC e credita o cliente após a liquidação.</li>
+            <li>Log da RSFN no layout do BCB, com guarda de 10 anos em S3 Object Lock.</li>
+            <li>Arquivos do CCS (CCS0002, CCS0004, CCS0011) e e-Financeira.</li>
+          </ul>
+          <ul class="stack"><li>Terraform</li><li>OCI</li><li>AWS</li><li>Vault</li><li>CI/CD</li></ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="wrap">
+      <h2>Experiência</h2>
+      <ul class="timeline">
+        <li>
+          <span class="when">03/2024 – atual</span>
+          <div>
+            <h3>WEEW Artificial Intelligence · AI Software Developer</h3>
+            <p>Sistemas de pagamento e regulatórios, IA aplicada ao mercado financeiro e plataformas SaaS. Também: RAG sobre normas do Banco Central, análise de crédito (SCR) com LLMs, agente de suporte em LangGraph com auditoria imutável e a API multi-tenant do Operis, um SaaS industrial.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">01/2022 – 12/2022</span>
+          <div>
+            <h3>Prefunde Engenharia · Jovem Aprendiz</h3>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <h2>Ferramentas</h2>
+      <div class="skills">
+        <div><h3>Backend</h3><p>Node.js (Fastify), Python (FastAPI), Java (Spring Boot), PHP (Laravel), Prisma, Zod</p></div>
+        <div><h3>IA</h3><p>LangGraph, CrewAI, LangChain, RAG, MCP, ChromaDB, Milvus, Qdrant</p></div>
+        <div><h3>Dados</h3><p>PostgreSQL, MySQL, MongoDB, Redis, Neo4j, Kafka, RabbitMQ</p></div>
+        <div><h3>Nuvem e DevOps</h3><p>OCI, AWS, Google Cloud, Terraform, Kubernetes, Docker, GitHub Actions, Jenkins, Prometheus, Grafana</p></div>
+        <div><h3>Frontend</h3><p>Next.js, React, Vue.js</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formacao">
+    <div class="wrap two">
+      <div>
+        <h2>Formação</h2>
+        <ul class="plain">
+          <li><b>Pós-graduação em Arquitetura de Software</b><span>FIAP · 06/2026 – 06/2027 (em curso)</span></li>
+          <li><b>Tecnólogo em Análise e Desenvolvimento de Sistemas</b><span>FIAP · bolsa integral · 09/2024 – 09/2026 (concluído)</span></li>
+          <li><b>Técnico em Desenvolvimento de Sistemas e em Programação de Jogos Digitais</b><span>ETEC Professor Basilides de Godoy · 2021 – 2023</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Certificados</h2>
+        <ul class="plain">
+          <li><b>Google Cloud Computing Foundations</b><span>4 cursos: nuvem, infraestrutura, redes e segurança, dados/ML/IA · 02/2024</span></li>
+          <li><b>Selos de habilidade Google Cloud</b><span>Secure Network · Cloud Load Balancing · App Dev Environment · Prepare Data for ML APIs · 02/2024 · <a href="https://www.skills.google/public_profiles/742227c4-c6f3-4758-8b63-401f12cac93b" target="_blank" rel="noopener">ver perfil</a></span></li>
+          <li><b>Protocolo MCP · Data Analytics</b><span>Cursos complementares</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="contact">
+    <div class="wrap">
+      <h2>Vamos conversar</h2>
+      <p class="section-sub">Fale comigo por e-mail ou pelo LinkedIn.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:cegm.carlosgomesmartins@gmail.com">E-mail</a>
+        <a class="btn" href="https://www.linkedin.com/in/carlos-eduardo-gomes-martins-b7044b213/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="curriculo-carlos-martins.pdf" download>Currículo (PDF)</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Carlos Eduardo Gomes Martins · São Paulo, SP</footer>
+
+</body>
+</html>
