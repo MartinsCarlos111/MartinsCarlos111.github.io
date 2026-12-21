@@ -122,6 +122,8 @@ h2 { font-size: 28px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 16px
 .pix-steps .tag { display: block; font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--ink-3); margin-bottom: 8px; }
 .pix-steps h3 { margin: 0 0 4px; font-size: 17px; line-height: 26px; }
 .pix-steps p { margin: 0; color: var(--ink-2); font-size: 15px; max-width: 40rem; }
+.pix-steps p + p { margin-top: 8px; }
+.pix-steps p b { font-weight: 500; color: var(--ink); }
 
 .pix-diagram { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--pix-top) + 24px); padding: 12px 20px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
 .pix-heads { display: grid; grid-template-columns: minmax(0, 1fr) var(--pix-tw) var(--pix-tw); align-items: center; min-height: 36px; margin-bottom: 4px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; line-height: 20px; color: var(--ink-2); }
@@ -158,6 +160,24 @@ h2 { font-size: 28px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 16px
 .pix-live .pix-st:not(.on)::before { background: var(--surface); }
 .pix-live .now { color: var(--accent); }
 
+/* Cena 3D (.pix-3d entra quando pix-scene.js sobe com WebGL): troca o diagrama pela cena. */
+.pix-scene { display: none; grid-column: 2; grid-row: 1; margin: 0; }
+.pix-3d .pix-diagram { display: none; }
+.pix-3d .pix-scene { display: flex; flex-direction: column; position: sticky; top: calc(var(--pix-top) + 24px); aspect-ratio: 4 / 5; }
+.pix-view { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.pix-view canvas { display: block; width: 100%; height: 100%; }
+.pix-label, .pix-chip { position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: none; border-radius: 4px; }
+.pix-label { padding: 1px 6px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line-strong); transition: color .2s var(--ease), border-color .2s var(--ease); }
+.pix-label.now { color: var(--accent); border-color: var(--accent); }
+.pix-chip { z-index: 1; padding: 0 6px; font-family: var(--mono); font-size: 11px; line-height: 18px; font-weight: 500; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); }
+.pix-chip.int { background: var(--raised); border-color: var(--line-strong); color: var(--ink); }
+.pix-chip.ack { background: var(--surface); color: var(--accent); }
+.pix-chip.ret { background: var(--surface); border-style: dashed; color: var(--accent); }
+.pix-scene figcaption { margin-top: 8px; font-size: 12px; line-height: 18px; color: var(--ink-3); }
+.pix-live.pix-3d .pix-stage { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: minmax(0, 1fr); gap: 32px; align-content: stretch; padding: 16px 0; }
+.pix-live.pix-3d .pix-steps { align-self: center; }
+.pix-live.pix-3d .pix-scene { position: static; aspect-ratio: auto; height: 100%; max-height: 780px; min-height: 0; align-self: center; }
+
 /* Experiência */
 .timeline { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
 .timeline li { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr); gap: 4px 48px; padding: 24px 0; border-top: 1px solid var(--line); }
@@ -193,6 +213,10 @@ footer { padding: 32px 0 48px; color: var(--ink-3); font-size: 13px; border-top:
   .pix-steps { grid-column: 1; grid-row: 2; }
   .pix-diagram { grid-column: 1; grid-row: 1; position: static; }
   .pix-live .pix-stage { gap: 20px; }
+  .pix-scene { grid-column: 1; }
+  .pix-3d .pix-scene { position: static; }
+  .pix-live.pix-3d .pix-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 12px; padding: 12px 0 20px; }
+  .pix-live.pix-3d .pix-steps { align-self: start; }
 }
 @media (max-width: 720px) {
   :root { --gutter: 16px; --pix-top: 0px; --pix-rh: 40px; --pix-tw: 62px; }
@@ -201,7 +225,10 @@ footer { padding: 32px 0 48px; color: var(--ink-3); font-size: 13px; border-top:
   .pix-st b { font-size: 14px; line-height: 18px; }
   .pix-st small { font-size: 12px; line-height: 16px; }
   .pix-live .pix-steps h3 { font-size: 20px; margin-bottom: 8px; }
-  .pix-live .pix-steps p { font-size: 15px; }
+  .pix-live .pix-steps p { font-size: 14px; line-height: 20px; }
+  .pix-live .pix-steps p + p { margin-top: 6px; }
+  .pix-label { font-size: 12px; line-height: 16px; padding: 1px 5px; }
+  .pix-scene figcaption { margin-top: 4px; font-size: 11px; line-height: 16px; }
   header.nav { position: static; }
   header.nav .wrap { flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 12px; padding-bottom: 12px; }
   .nav-links { flex-wrap: wrap; gap: 4px 16px; }
@@ -411,11 +438,15 @@ footer { padding: 32px 0 48px; color: var(--ink-3); font-size: 13px; border-top:
               <i class="pix-tip up c" style="--r:4" data-s="7" data-w="0.62 0.7"></i>
             </div>
           </div>
+          <figure class="pix-scene">
+            <div class="pix-view" aria-hidden="true"></div>
+            <figcaption>Modelo simplificado da sede do Banco Central, em Brasília. Logotipo: Banco Central do Brasil.</figcaption>
+          </figure>
           <ol class="pix-steps">
             <li>
               <span class="tag">App / Internet Banking</span>
               <h3>O pagador dispara o Pix</h3>
-              <p>O pagador inicia o Pix no app ou no Internet Banking do banco. A chave é consultada no DICT para chegar à conta de destino.</p>
+              <p>O pagador inicia o Pix no app ou no Internet Banking do banco. A chave é consultada no DICT, por uma API REST própria, separada do SPI, para chegar à conta de destino.</p>
             </li>
             <li>
               <span class="tag">Antifraude</span>
@@ -430,7 +461,7 @@ footer { padding: 32px 0 48px; color: var(--ink-3); font-size: 13px; border-top:
             <li>
               <span class="tag">Cabine SPI · pacs.008</span>
               <h3>A PSTI monta a pacs.008</h3>
-              <p>Na Cabine SPI da PSTI Gokei, a ordem vira a pacs.008 (ordem de pagamento) e segue para o Banco Central pela RSFN.</p>
+              <p>Na Cabine SPI da PSTI Gokei, a ordem vira a pacs.008 (ordem de pagamento), uma mensagem ISO 20022. A Cabine troca as mensagens com o SPI por integração de API: a interface de comunicação do Banco Central (ICOM), dentro da RSFN.</p>
             </li>
             <li>
               <span class="tag">SPI · pacs.008 e pacs.002</span>
@@ -443,9 +474,10 @@ footer { padding: 32px 0 48px; color: var(--ink-3); font-size: 13px; border-top:
               <p>O SPI liquida nas contas PI dos dois lados e confirma com a pacs.002. O recebedor recebe o crédito em segundos.</p>
             </li>
             <li>
-              <span class="tag">Devolução · pacs.004</span>
-              <h3>O valor faz o caminho de volta</h3>
-              <p>Quando há erro, falha operacional ou fraude (MED), o PSP recebedor envia a pacs.004. A devolução passa pelo SPI e pela Cabine, no sentido contrário, e o valor volta ao pagador.</p>
+              <span class="tag">Devolução · DICT (MED) e pacs.004</span>
+              <h3>A devolução depende do motivo</h3>
+              <p><b>Erro ou falha operacional:</b> o PSP recebedor devolve direto. Envia a pacs.004 pelo SPI e o valor volta ao pagador.</p>
+              <p><b>Fraude (MED):</b> o pagador contesta no app e o PSP pagador abre no DICT a notificação de infração. O PSP recebedor bloqueia os recursos e analisa. Só se ele aceitar vem a solicitação de devolução, e a pacs.004 segue pelo SPI e pela Cabine, no sentido contrário. O valor volta total ou parcial, conforme o saldo bloqueado.</p>
             </li>
           </ol>
         </div>
@@ -526,8 +558,9 @@ footer { padding: 32px 0 48px; color: var(--ink-3); font-size: 13px; border-top:
 <footer><div class="wrap">Carlos Eduardo Gomes Martins · São Paulo, SP</div></footer>
 
 <script>
-/* Fluxo Pix: o scroll dentro de .pix-track vira progresso (0 a 1) e desenha o diagrama.
-   Só liga sem prefers-reduced-motion e com altura para o palco; fora disso fica o fluxo estático. */
+/* Fluxo Pix: o scroll dentro de .pix-track vira progresso (0 a 1) e conduz a seção.
+   Base: diagrama em CSS. Com WebGL, pix-scene.js (Three.js, sob demanda) troca o diagrama pela cena 3D.
+   Com prefers-reduced-motion ou pouca altura, nada fixa nem anima: fica o fluxo estático. */
 (function () {
   var section = document.getElementById('pix');
   if (!section || !window.matchMedia) return;
@@ -536,6 +569,7 @@ footer { padding: 32px 0 48px; color: var(--ink-3); font-size: 13px; border-top:
   var steps = [].slice.call(section.querySelectorAll('.pix-steps > li'));
   var STEP_ENDS = [0, .111, .222, .333, .472, .611, .75, 1]; // a devolução (última etapa) tem o maior trecho
   var FADE = .015;
+  var SMOOTHING = .2; // fração da distância até o alvo percorrida por quadro
   var marks = [].slice.call(section.querySelectorAll('[data-w]')).map(function (el) {
     var w = el.getAttribute('data-w').split(' ');
     return { el: el, step: +el.getAttribute('data-s') - 1, from: +w[0], to: +w[1], station: el.classList.contains('pix-st') };
@@ -544,18 +578,17 @@ footer { padding: 32px 0 48px; color: var(--ink-3); font-size: 13px; border-top:
     return { el: el, steps: (el.getAttribute('data-n') || el.getAttribute('data-s')).split(' ').map(Number) };
   });
   var query = window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 540px)');
-  var live = false, queued = false, last = -1;
+  var live = false, queued = false, shown = -1, scene = null, sceneRequested = false;
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
-  function render() {
-    queued = false;
-    if (!live) return;
+  function measure() {
     var top = parseFloat(getComputedStyle(stage).top) || 0;
     var rect = track.getBoundingClientRect();
-    var p = clamp((top - rect.top) / Math.max(rect.height - stage.offsetHeight, 1));
-    if (p === last) return;
-    last = p;
+    return clamp((top - rect.top) / Math.max(rect.height - stage.offsetHeight, 1));
+  }
+
+  function paint(p) {
     var current = 0;
     for (var i = 0; i < steps.length; i++) if (p >= STEP_ENDS[i]) current = i;
     steps.forEach(function (li, i) {
@@ -563,6 +596,7 @@ footer { padding: 32px 0 48px; color: var(--ink-3); font-size: 13px; border-top:
       var fadeOut = i === steps.length - 1 ? 1 : clamp((STEP_ENDS[i + 1] - p) / (2 * FADE));
       li.style.setProperty('--o', Math.min(fadeIn, fadeOut).toFixed(3));
     });
+    if (scene) { scene.render(p); return; }
     marks.forEach(function (m) {
       var local = (p - STEP_ENDS[m.step]) / (STEP_ENDS[m.step + 1] - STEP_ENDS[m.step]);
       var t = m.to > m.from ? clamp((local - m.from) / (m.to - m.from)) : (local >= m.from ? 1 : 0);
@@ -572,24 +606,76 @@ footer { padding: 32px 0 48px; color: var(--ink-3); font-size: 13px; border-top:
     lights.forEach(function (l) { l.el.classList.toggle('now', l.steps.indexOf(current + 1) !== -1); });
   }
 
+  function frame() {
+    queued = false;
+    if (!live) return;
+    var target = measure();
+    var next = shown < 0 ? target : shown + (target - shown) * SMOOTHING;
+    if (Math.abs(target - next) < .0004) next = target;
+    if (next !== shown) { shown = next; paint(shown); }
+    if (shown !== target) schedule();
+  }
+
   function schedule() {
-    if (live && !queued) { queued = true; requestAnimationFrame(render); }
+    if (live && !queued) { queued = true; requestAnimationFrame(frame); }
   }
 
   function sync() {
     live = query.matches;
     section.classList.toggle('pix-live', live);
-    last = -1;
-    if (live) { render(); return; }
+    shown = -1;
+    if (live) { frame(); return; }
     steps.forEach(function (li) { li.style.removeProperty('--o'); });
     marks.forEach(function (m) { m.el.style.removeProperty('--t'); m.el.classList.remove('on'); });
     lights.forEach(function (l) { l.el.classList.remove('now'); });
+    if (scene) scene.renderStatic();
+  }
+
+  function dropScene() {
+    if (!scene) return;
+    scene.dispose();
+    scene = null;
+    section.classList.remove('pix-3d');
+    shown = -1;
+    schedule();
+  }
+
+  function hasWebGL() {
+    try {
+      var probe = document.createElement('canvas');
+      return !!(probe.getContext('webgl2') || probe.getContext('webgl'));
+    } catch (error) { return false; }
+  }
+
+  // A cena só é pedida quando a seção se aproxima. Sem WebGL ou sem rede, o diagrama continua valendo.
+  function requestScene() {
+    if (sceneRequested) return;
+    sceneRequested = true;
+    if (!hasWebGL()) return; // sem WebGL, nem baixa o Three.js
+    import('./pix-scene.js').then(function (module) {
+      var assets = { logo: 'banco-central-logo.svg' };
+      scene = module.createPixScene(section.querySelector('.pix-scene'), STEP_ENDS, assets, dropScene);
+      section.classList.add('pix-3d');
+      shown = -1;
+      if (live) frame(); else scene.renderStatic();
+    }).catch(function (error) {
+      scene = null;
+      section.classList.remove('pix-3d');
+      if (window.console) console.info('Fluxo Pix: cena 3D indisponível, fica o diagrama.', error && error.message);
+    });
   }
 
   window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', function () { last = -1; schedule(); });
+  window.addEventListener('resize', function () { shown = -1; schedule(); });
   if (query.addEventListener) query.addEventListener('change', sync); else query.addListener(sync);
   sync();
+
+  if (window.IntersectionObserver && window.ResizeObserver) {
+    var watcher = new IntersectionObserver(function (entries) {
+      if (entries.some(function (entry) { return entry.isIntersecting; })) { watcher.disconnect(); requestScene(); }
+    }, { rootMargin: '150% 0px' });
+    watcher.observe(section);
+  }
 })();
 </script>
 
