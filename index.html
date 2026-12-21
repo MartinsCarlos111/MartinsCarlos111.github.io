@@ -113,6 +113,51 @@ h2 { font-size: 28px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 16px
 .case-body ul.stack { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
 .stack li { margin: 0; padding: 0; font-family: var(--mono); font-size: 12px; line-height: 20px; color: var(--ink-3); }
 
+/* Fluxo Pix. Sem JS ou com movimento reduzido: diagrama completo ao lado da lista de etapas.
+   Com .pix-live (posta pelo script): o palco fixa e o scroll desenha o diagrama etapa a etapa. */
+:root { --pix-top: 57px; --pix-rh: 52px; --pix-tw: 92px; }
+.pix-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 32px 64px; align-items: start; }
+.pix-steps { grid-column: 1; grid-row: 1; list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.pix-steps li { padding: 20px 0; border-top: 1px solid var(--line); }
+.pix-steps .tag { display: block; font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--ink-3); margin-bottom: 8px; }
+.pix-steps h3 { margin: 0 0 4px; font-size: 17px; line-height: 26px; }
+.pix-steps p { margin: 0; color: var(--ink-2); font-size: 15px; max-width: 40rem; }
+
+.pix-diagram { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--pix-top) + 24px); padding: 12px 20px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.pix-heads { display: grid; grid-template-columns: minmax(0, 1fr) var(--pix-tw) var(--pix-tw); align-items: center; min-height: 36px; margin-bottom: 4px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; line-height: 20px; color: var(--ink-2); }
+.pix-heads span { transition: color .2s var(--ease); }
+.pix-heads span + span { text-align: center; }
+.pix-rows { position: relative; color: var(--ink-2); }
+.pix-st { position: relative; display: flex; flex-direction: column; justify-content: center; height: var(--pix-rh); padding: 0 calc(var(--pix-tw) * 2) 0 28px; white-space: nowrap; transition: color .2s var(--ease); }
+.pix-st + .pix-st { border-top: 1px solid var(--line); }
+.pix-st::before { content: ""; position: absolute; z-index: 1; left: 5px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; border: 2px solid currentColor; background: currentColor; box-sizing: border-box; }
+.pix-st b { font-weight: 500; font-size: 15px; line-height: 20px; color: var(--ink); transition: color .2s var(--ease); }
+.pix-st small { font-size: 13px; line-height: 18px; color: var(--ink-3); }
+/* Trechos: o clip-path abre o traço conforme --t (0 a 1); sem --t, ficam inteiros. */
+.pix-seg { position: absolute; width: 2px; height: var(--pix-rh); top: calc(var(--pix-rh) * (var(--r) - .5)); background: currentColor; transition: color .2s var(--ease); }
+.pix-seg.down { left: 9px; clip-path: inset(0 0 calc((1 - var(--t, 1)) * 100%) 0); }
+.pix-seg.up { clip-path: inset(calc((1 - var(--t, 1)) * 100%) 0 0 0); }
+.pix-seg.b, .pix-tip.b, .pix-stop.b { right: calc(var(--pix-tw) * 1.5 - 1px); }
+.pix-seg.c, .pix-tip.c, .pix-stop.c { right: calc(var(--pix-tw) * .5 - 1px); }
+.pix-seg.c { background: repeating-linear-gradient(to bottom, currentColor 0 5px, transparent 5px 9px); }
+.pix-seg.c, .pix-tip.c, .pix-stop.c { color: var(--accent); }
+.pix-tip, .pix-stop { position: absolute; width: 2px; height: 0; top: calc(var(--pix-rh) * (var(--r) - .5)); opacity: var(--t, 1); transition: color .2s var(--ease); }
+.pix-tip::before { content: ""; position: absolute; left: -3px; width: 8px; height: 8px; box-sizing: border-box; border: solid currentColor; border-width: 2px 2px 0 0; }
+.pix-tip::before { top: 1px; transform: rotate(-45deg); }
+.pix-stop::before { content: ""; position: absolute; left: -2px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.pix-live { padding-bottom: 0; }
+.pix-live .pix-track { height: 460vh; height: 460svh; }
+.pix-live .pix-stage { position: sticky; top: var(--pix-top); height: calc(100vh - var(--pix-top)); height: calc(100svh - var(--pix-top)); align-items: center; align-content: center; }
+.pix-live .pix-diagram { position: static; }
+.pix-live .pix-steps { display: grid; border: 0; }
+.pix-live .pix-steps li { grid-area: 1 / 1; padding: 0; border: 0; opacity: var(--o, 0); transform: translateY(calc((1 - var(--o, 0)) * 8px)); }
+.pix-live .pix-steps h3 { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.2; letter-spacing: -.01em; margin-bottom: 12px; }
+.pix-live .pix-steps p { font-size: 17px; max-width: 30rem; }
+.pix-live .pix-st:not(.on) b { color: var(--ink-3); }
+.pix-live .pix-st:not(.on)::before { background: var(--surface); }
+.pix-live .now { color: var(--accent); }
+
 /* Experiência */
 .timeline { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
 .timeline li { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr); gap: 4px 48px; padding: 24px 0; border-top: 1px solid var(--line); }
@@ -144,9 +189,19 @@ footer { padding: 32px 0 48px; color: var(--ink-3); font-size: 13px; border-top:
   .about, .two { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .case, .timeline li, .skills div { grid-template-columns: minmax(0, 1fr); }
   .contact .wrap { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .pix-stage { grid-template-columns: minmax(0, 1fr); }
+  .pix-steps { grid-column: 1; grid-row: 2; }
+  .pix-diagram { grid-column: 1; grid-row: 1; position: static; }
+  .pix-live .pix-stage { gap: 20px; }
 }
 @media (max-width: 720px) {
-  :root { --gutter: 16px; }
+  :root { --gutter: 16px; --pix-top: 0px; --pix-rh: 40px; --pix-tw: 62px; }
+  .pix-diagram { padding: 8px 12px 12px; }
+  .pix-heads { font-size: 11px; min-height: 32px; }
+  .pix-st b { font-size: 14px; line-height: 18px; }
+  .pix-st small { font-size: 12px; line-height: 16px; }
+  .pix-live .pix-steps h3 { font-size: 20px; margin-bottom: 8px; }
+  .pix-live .pix-steps p { font-size: 15px; }
   header.nav { position: static; }
   header.nav .wrap { flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 12px; padding-bottom: 12px; }
   .nav-links { flex-wrap: wrap; gap: 4px 16px; }
@@ -324,6 +379,80 @@ footer { padding: 32px 0 48px; color: var(--ink-3); font-size: 13px; border-top:
     </div>
   </section>
 
+  <section id="pix">
+    <div class="wrap">
+      <h2>O caminho de um Pix</h2>
+      <p class="section-sub">Do app do pagador à liquidação no Banco Central, e o caminho de volta quando há devolução. É o fluxo dos sistemas em que trabalho: SPI, DICT, Pix Automático e antifraude.</p>
+      <div class="pix-track">
+        <div class="pix-stage">
+          <div class="pix-diagram" aria-hidden="true">
+            <div class="pix-heads"><span data-n="1 2 3 4 5">ordem → pacs.008</span><span data-n="5 6">pacs.002</span><span data-n="7">pacs.004</span></div>
+            <div class="pix-rows">
+              <div class="pix-st" data-s="1" data-w="0 0"><b>App / Internet Banking</b><small>chave consultada no DICT</small></div>
+              <div class="pix-st" data-s="2" data-w="0.4 0.5"><b>Antifraude</b><small>análise antes do envio</small></div>
+              <div class="pix-st" data-s="3" data-w="0.4 0.5"><b>Core bancário</b><small>débito na conta</small></div>
+              <div class="pix-st" data-s="4" data-n="4 7" data-w="0.4 0.5"><b>Cabine SPI</b><small>PSTI Gokei · pacs.008</small></div>
+              <div class="pix-st" data-s="5" data-n="5 6 7" data-w="0.2 0.22"><b>SPI</b><small>Banco Central · contas PI</small></div>
+              <div class="pix-st" data-s="5" data-n="5 7" data-w="0.4 0.42"><b>PSP recebedor</b><small>valida e credita</small></div>
+              <i class="pix-seg down" style="--r:1" data-s="2" data-w="0.05 0.5"></i>
+              <i class="pix-seg down" style="--r:2" data-s="3" data-w="0.05 0.5"></i>
+              <i class="pix-seg down" style="--r:3" data-s="4" data-w="0.05 0.5"></i>
+              <i class="pix-seg down" style="--r:4" data-s="5" data-w="0.02 0.22"></i>
+              <i class="pix-seg down" style="--r:5" data-s="5" data-w="0.22 0.42"></i>
+              <i class="pix-stop b" style="--r:6" data-s="5" data-w="0.5 0.56"></i>
+              <i class="pix-seg up b" style="--r:5" data-s="5" data-w="0.55 0.85"></i>
+              <i class="pix-stop b" style="--r:5" data-s="5" data-w="0.83 0.89"></i>
+              <i class="pix-seg up b" style="--r:4" data-s="6" data-w="0.1 0.5"></i>
+              <i class="pix-tip up b" style="--r:4" data-s="6" data-w="0.45 0.55"></i>
+              <i class="pix-stop c" style="--r:6" data-s="7" data-w="0 0.06"></i>
+              <i class="pix-seg up c" style="--r:5" data-s="7" data-w="0.06 0.36"></i>
+              <i class="pix-stop c" style="--r:5" data-s="7" data-w="0.34 0.4"></i>
+              <i class="pix-seg up c" style="--r:4" data-s="7" data-w="0.36 0.66"></i>
+              <i class="pix-tip up c" style="--r:4" data-s="7" data-w="0.62 0.7"></i>
+            </div>
+          </div>
+          <ol class="pix-steps">
+            <li>
+              <span class="tag">App / Internet Banking</span>
+              <h3>O pagador dispara o Pix</h3>
+              <p>O pagador inicia o Pix no app ou no Internet Banking do banco. A chave é consultada no DICT para chegar à conta de destino.</p>
+            </li>
+            <li>
+              <span class="tag">Antifraude</span>
+              <h3>Análise antes do envio</h3>
+              <p>A ordem passa pelo motor antifraude, que deixa registrada a trilha exigida pela Res. BCB 498.</p>
+            </li>
+            <li>
+              <span class="tag">Core bancário</span>
+              <h3>Débito na conta</h3>
+              <p>Aprovada, a ordem segue para o core bancário do banco, que debita a conta do cliente.</p>
+            </li>
+            <li>
+              <span class="tag">Cabine SPI · pacs.008</span>
+              <h3>A PSTI monta a pacs.008</h3>
+              <p>Na Cabine SPI da PSTI Gokei, a ordem vira a pacs.008 (ordem de pagamento) e segue para o Banco Central pela RSFN.</p>
+            </li>
+            <li>
+              <span class="tag">SPI · pacs.008 e pacs.002</span>
+              <h3>O recebedor valida</h3>
+              <p>O SPI repassa a pacs.008 ao PSP recebedor, que valida e responde com a pacs.002: aceite ou rejeição.</p>
+            </li>
+            <li>
+              <span class="tag">Liquidação · pacs.002</span>
+              <h3>O Banco Central liquida</h3>
+              <p>O SPI liquida nas contas PI dos dois lados e confirma com a pacs.002. O recebedor recebe o crédito em segundos.</p>
+            </li>
+            <li>
+              <span class="tag">Devolução · pacs.004</span>
+              <h3>O valor faz o caminho de volta</h3>
+              <p>Quando há erro, falha operacional ou fraude (MED), o PSP recebedor envia a pacs.004. A devolução passa pelo SPI e pela Cabine, no sentido contrário, e o valor volta ao pagador.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="experiencia">
     <div class="wrap">
       <h2>Experiência</h2>
@@ -395,6 +524,74 @@ footer { padding: 32px 0 48px; color: var(--ink-3); font-size: 13px; border-top:
 </main>
 
 <footer><div class="wrap">Carlos Eduardo Gomes Martins · São Paulo, SP</div></footer>
+
+<script>
+/* Fluxo Pix: o scroll dentro de .pix-track vira progresso (0 a 1) e desenha o diagrama.
+   Só liga sem prefers-reduced-motion e com altura para o palco; fora disso fica o fluxo estático. */
+(function () {
+  var section = document.getElementById('pix');
+  if (!section || !window.matchMedia) return;
+  var track = section.querySelector('.pix-track');
+  var stage = section.querySelector('.pix-stage');
+  var steps = [].slice.call(section.querySelectorAll('.pix-steps > li'));
+  var STEP_ENDS = [0, .111, .222, .333, .472, .611, .75, 1]; // a devolução (última etapa) tem o maior trecho
+  var FADE = .015;
+  var marks = [].slice.call(section.querySelectorAll('[data-w]')).map(function (el) {
+    var w = el.getAttribute('data-w').split(' ');
+    return { el: el, step: +el.getAttribute('data-s') - 1, from: +w[0], to: +w[1], station: el.classList.contains('pix-st') };
+  });
+  var lights = [].slice.call(section.querySelectorAll('[data-n], [data-s]')).map(function (el) {
+    return { el: el, steps: (el.getAttribute('data-n') || el.getAttribute('data-s')).split(' ').map(Number) };
+  });
+  var query = window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 540px)');
+  var live = false, queued = false, last = -1;
+
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+  function render() {
+    queued = false;
+    if (!live) return;
+    var top = parseFloat(getComputedStyle(stage).top) || 0;
+    var rect = track.getBoundingClientRect();
+    var p = clamp((top - rect.top) / Math.max(rect.height - stage.offsetHeight, 1));
+    if (p === last) return;
+    last = p;
+    var current = 0;
+    for (var i = 0; i < steps.length; i++) if (p >= STEP_ENDS[i]) current = i;
+    steps.forEach(function (li, i) {
+      var fadeIn = i === 0 ? 1 : clamp((p - STEP_ENDS[i] + FADE) / (2 * FADE));
+      var fadeOut = i === steps.length - 1 ? 1 : clamp((STEP_ENDS[i + 1] - p) / (2 * FADE));
+      li.style.setProperty('--o', Math.min(fadeIn, fadeOut).toFixed(3));
+    });
+    marks.forEach(function (m) {
+      var local = (p - STEP_ENDS[m.step]) / (STEP_ENDS[m.step + 1] - STEP_ENDS[m.step]);
+      var t = m.to > m.from ? clamp((local - m.from) / (m.to - m.from)) : (local >= m.from ? 1 : 0);
+      if (m.station) m.el.classList.toggle('on', t >= 1);
+      else m.el.style.setProperty('--t', t.toFixed(3));
+    });
+    lights.forEach(function (l) { l.el.classList.toggle('now', l.steps.indexOf(current + 1) !== -1); });
+  }
+
+  function schedule() {
+    if (live && !queued) { queued = true; requestAnimationFrame(render); }
+  }
+
+  function sync() {
+    live = query.matches;
+    section.classList.toggle('pix-live', live);
+    last = -1;
+    if (live) { render(); return; }
+    steps.forEach(function (li) { li.style.removeProperty('--o'); });
+    marks.forEach(function (m) { m.el.style.removeProperty('--t'); m.el.classList.remove('on'); });
+    lights.forEach(function (l) { l.el.classList.remove('now'); });
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', function () { last = -1; schedule(); });
+  if (query.addEventListener) query.addEventListener('change', sync); else query.addListener(sync);
+  sync();
+})();
+</script>
 
 </body>
 </html>
