@@ -19,42 +19,40 @@ const NODES = [
   { name: 'Cabine SPI · PSTI Gokei', x: 1.6, z: -6.6, radius: 0.95, port: 1.2, portZ: 0.2, top: 1.75, labelX: 0.9 },
   { name: 'Banco Central (SPI)', x: -1.2, z: -9.8, radius: 1.4, port: 1.2, portZ: 1.0, top: 3.1 },
   { name: 'PSP recebedor', x: 1.8, z: -12.6, radius: 0.95, port: 1.3, portZ: 0.2, top: 1.45, labelX: 1.1 },
-  { name: 'DICT', x: -2.7, z: -6.4, radius: 0.68, port: 0.95, portZ: 0.1, top: 1.1 }, // fora do caminho: acessado por API própria
+  { name: 'DICT', x: 1.5, z: 0.4, radius: 0.68, port: 0.95, portZ: 0.1, top: 1.1 }, // fora do caminho: consultado pelo app, por API própria
 ];
 const PATH_NODES = 6; // os seis primeiros formam o caminho da ordem
-const DICT = 6, BCB = 4;
+const DICT = 6;
 
-// Cada trecho: etapa (1 a 7), janela dentro da etapa, origem, destino, rótulo e tipo do envelope.
+// Cada trecho: etapa (1 a 8), janela dentro da etapa, origem, destino, rótulo e tipo do envelope.
+// side: a câmera não acompanha (consulta ao DICT e confirmação ao recebedor).
 const LEGS = [
+  { step: 1, from: 0.12, to: 0.46, a: 0, b: DICT, label: 'consulta', kind: 'int', side: true },
+  { step: 1, from: 0.52, to: 0.86, a: DICT, b: 0, label: 'dados', kind: 'int', side: true },
   { step: 2, from: 0.08, to: 0.62, a: 0, b: 1, label: 'ordem', kind: 'int' },
   { step: 3, from: 0.08, to: 0.62, a: 1, b: 2, label: 'ordem', kind: 'int' },
   { step: 4, from: 0.04, to: 0.4, a: 2, b: 3, label: 'ordem', kind: 'int' },
   { step: 4, from: 0.5, to: 0.96, a: 3, b: 4, label: 'pacs.008', kind: 'msg' },
-  { step: 5, from: 0.04, to: 0.42, a: 4, b: 5, label: 'pacs.008', kind: 'msg' },
-  { step: 5, from: 0.54, to: 0.94, a: 5, b: 4, label: 'pacs.002', kind: 'ack' },
-  { step: 6, from: 0.36, to: 0.84, a: 4, b: 3, label: 'pacs.002', kind: 'ack' },
-  { step: 6, from: 0.36, to: 0.84, a: 4, b: 5, label: 'pacs.002', kind: 'ack', side: true },
-  // Devolução por fraude (MED): a notificação de infração e a resposta passam pelo DICT antes da pacs.004.
-  { step: 7, from: 0.03, to: 0.15, a: 2, b: DICT, label: 'infração', kind: 'int' },
-  { step: 7, from: 0.17, to: 0.3, a: 5, b: DICT, label: 'aceite', kind: 'int' },
-  { step: 7, from: 0.33, to: 0.5, a: 5, b: 4, label: 'pacs.004', kind: 'ret' },
-  { step: 7, from: 0.52, to: 0.68, a: 4, b: 3, label: 'pacs.004', kind: 'ret' },
-  { step: 7, from: 0.7, to: 0.78, a: 3, b: 2, label: 'devolução', kind: 'ret' },
-  { step: 7, from: 0.79, to: 0.87, a: 2, b: 0, label: 'devolução', kind: 'ret' },
+  { step: 5, from: 0.1, to: 0.66, a: 4, b: 5, label: 'pacs.008', kind: 'msg' },
+  { step: 6, from: 0.15, to: 0.8, a: 5, b: 4, label: 'pacs.002', kind: 'ack' },
+  { step: 7, from: 0.36, to: 0.84, a: 4, b: 3, label: 'pacs.002', kind: 'ack' },
+  { step: 7, from: 0.36, to: 0.84, a: 4, b: 5, label: 'pacs.002', kind: 'ack', side: true },
+  { step: 8, from: 0.05, to: 0.35, a: 3, b: 2, label: 'pacs.002', kind: 'ack' },
+  { step: 8, from: 0.42, to: 0.72, a: 2, b: 0, label: 'aviso', kind: 'int' },
 ];
-// Pulsos que não vêm de uma entrega: a consulta ao DICT no app e a liquidação no SPI.
+// Pulsos que não vêm de uma entrega: bloqueio na Conta PI, liquidação no SPI e crédito no recebedor.
 const EXTRA_PULSES = [
-  { step: 1, at: 0.25, node: 0, strong: false },
-  { step: 1, at: 0.25, node: DICT, strong: false },
-  { step: 6, at: 0.04, node: 4, strong: true },
-  { step: 6, at: 0.16, node: 4, strong: true },
+  { step: 5, at: 0.02, node: 4, strong: false },
+  { step: 7, at: 0.04, node: 4, strong: true },
+  { step: 7, at: 0.16, node: 4, strong: true },
+  { step: 8, at: 0.1, node: 5, strong: false },
 ];
-const ACTIVE_BY_STEP = [[0, DICT], [1], [2], [3], [4, 5], [4], [0, 2, 3, 4, 5, DICT]];
+const ACTIVE_BY_STEP = [[0, DICT], [1], [2], [3], [4, 5], [5, 4], [3, 4, 5], [0, 2, 5]];
 // Quadro estático (movimento reduzido): uma mensagem de cada tipo parada no meio do caminho.
 const PARKED = [
+  { a: 0, b: 1, u: 0.5, label: 'ordem', kind: 'int' },
   { a: 3, b: 4, u: 0.5, label: 'pacs.008', kind: 'msg' },
   { a: 5, b: 4, u: 0.3, label: 'pacs.002', kind: 'ack' },
-  { a: 3, b: 2, u: 0.5, label: 'pacs.004', kind: 'ret' },
 ];
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -220,9 +218,9 @@ export function createPixScene(host, stepEnds, assets, onContextLost) {
   });
 
   // Caminho no chão ligando os nós.
-  // O DICT fica fora do caminho, ligado ao Banco Central, que o opera.
+  // O DICT fica fora do caminho, ligado ao app que o consulta.
   const ground = (n) => new THREE.Vector3(n.x, 0.01, n.z);
-  [NODES.slice(0, PATH_NODES).map(ground), [ground(NODES[DICT]), ground(NODES[BCB])]].forEach((points) => {
+  [NODES.slice(0, PATH_NODES).map(ground), [ground(NODES[DICT]), ground(NODES[0])]].forEach((points) => {
     const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), mats.path);
     line.computeLineDistances();
     scene.add(line);
